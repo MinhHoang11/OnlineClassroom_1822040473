@@ -1,0 +1,38 @@
+{
+  "name": "online-classroom-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Giao diện React cho Hệ thống Lớp học Trực tuyến EduNova",
+  "type": "module",
+  "author": "Phan Minh Hoàng (1822040473)",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@fontsource/dancing-script": "^5.3.0",
+    "@reduxjs/toolkit": "^2.15.0",
+    "axios": "^1.21.1",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.7",
+    "remark-gfm": "^4.0.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.95.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}
