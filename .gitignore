@@ -1,0 +1,23 @@
+# Thư viện cài bằng npm
+node_modules/
+
+# Biến môi trường (chứa chuỗi bí mật) – chỉ đưa file mẫu .env.example lên Git
+.env
+.env.*
+!.env.example
+
+# Tệp người dùng tải lên khi chạy ứng dụng
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Bản build, log, báo cáo kiểm thử
+frontend/dist/
+coverage/
+*.log
+npm-debug.log*
+
+# Hệ điều hành và trình soạn thảo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
