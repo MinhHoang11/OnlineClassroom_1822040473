@@ -1,0 +1,1695 @@
+{
+  "info": {
+    "name": "EduNova – Online Classroom API",
+    "description": "RESTful API của Hệ thống Lớp học Trực tuyến (MERN). 50 endpoint. Tác giả: Phan Minh Hoàng (1822040473).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Hệ thống",
+      "item": [
+        {
+          "name": "GET /api/health – Kiểm tra API đang hoạt động",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ],
+              "variable": []
+            },
+            "description": "Kiểm tra API đang hoạt động\n\nQuyền: Công khai"
+          }
+        },
+        {
+          "name": "GET /api/stats/public – Số liệu công khai cho trang chủ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats/public",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stats",
+                "public"
+              ],
+              "variable": []
+            },
+            "description": "Số liệu công khai cho trang chủ (khóa học, sinh viên, giảng viên)\n\nQuyền: Công khai"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Xác thực (Auth)",
+      "item": [
+        {
+          "name": "POST /api/auth/register – Đăng ký tài khoản Sinh viên hoặc Giảng viên",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "variable": []
+            },
+            "description": "Đăng ký tài khoản Sinh viên hoặc Giảng viên, trả về JWT\n\nQuyền: Công khai",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Văn A\",\n  \"email\": \"nva@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"student\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.success) pm.collectionVariables.set('token', body.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/login – Đăng nhập",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "variable": []
+            },
+            "description": "Đăng nhập, trả về JWT và thông tin người dùng\n\nQuyền: Công khai",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sinhvien@example.com\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.success) pm.collectionVariables.set('token', body.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/auth/me – Thông tin người dùng đang đăng nhập",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "variable": []
+            },
+            "description": "Thông tin người dùng đang đăng nhập\n\nQuyền: Đã đăng nhập"
+          }
+        },
+        {
+          "name": "PUT /api/auth/me – Cập nhật họ tên",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "variable": []
+            },
+            "description": "Cập nhật họ tên, số điện thoại, giới thiệu\n\nQuyền: Đã đăng nhập",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Trần Thị Mai\",\n  \"phone\": \"0911111111\",\n  \"bio\": \"Sinh viên năm 3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /api/auth/change-password – Đổi mật khẩu",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/change-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "change-password"
+              ],
+              "variable": []
+            },
+            "description": "Đổi mật khẩu (trả về token mới)\n\nQuyền: Đã đăng nhập",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"123456\",\n  \"newPassword\": \"654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Danh mục (Categories)",
+      "item": [
+        {
+          "name": "GET /api/categories – Danh sách danh mục kèm số khóa học",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ],
+              "variable": []
+            },
+            "description": "Danh sách danh mục kèm số khóa học\n\nQuyền: Công khai"
+          }
+        },
+        {
+          "name": "POST /api/categories – Thêm danh mục",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ],
+              "variable": []
+            },
+            "description": "Thêm danh mục\n\nQuyền: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Thiết kế đồ họa\",\n  \"description\": \"UI/UX và công cụ đồ họa\",\n  \"color\": \"#db2777\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /api/categories/:id – Sửa danh mục",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Sửa danh mục\n\nQuyền: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Thiết kế UI/UX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/categories/:id – Xóa danh mục",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Xóa danh mục (từ chối nếu đang có khóa học)\n\nQuyền: Admin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Khóa học (Courses)",
+      "item": [
+        {
+          "name": "GET /api/courses – Khóa học đang mở",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ],
+              "variable": []
+            },
+            "description": "Khóa học đang mở; lọc ?q=&category=&level=&sort=newest|popular|title&page=&limit=\n\nQuyền: Công khai"
+          }
+        },
+        {
+          "name": "GET /api/courses/teaching – Khóa học của giảng viên đang đăng nhập",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/teaching",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "teaching"
+              ],
+              "variable": []
+            },
+            "description": "Khóa học của giảng viên đang đăng nhập (kèm thống kê, số bài chờ chấm)\n\nQuyền: Giảng viên"
+          }
+        },
+        {
+          "name": "GET /api/courses/:id – Chi tiết khóa học",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Chi tiết khóa học, đề cương bài học, trạng thái ghi danh\n\nQuyền: Công khai"
+          }
+        },
+        {
+          "name": "POST /api/courses – Tạo khóa học",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ],
+              "variable": []
+            },
+            "description": "Tạo khóa học (multipart/form-data, ảnh bìa: thumbnail)\n\nQuyền: Giảng viên",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Kiểm thử phần mềm",
+                  "type": "text"
+                },
+                {
+                  "key": "code",
+                  "value": "TEST201",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Viết kiểm thử tự động...",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "<categoryId>",
+                  "type": "text"
+                },
+                {
+                  "key": "level",
+                  "value": "intermediate",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "open",
+                  "type": "text"
+                },
+                {
+                  "key": "maxStudents",
+                  "value": "40",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /api/courses/:id – Cập nhật khóa học",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Cập nhật khóa học (multipart/form-data)\n\nQuyền: GV phụ trách / Admin",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "status",
+                  "value": "closed",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/courses/:id – Xóa khóa học kèm bài học",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Xóa khóa học kèm bài học, bài tập, bài nộp, ghi danh và tệp\n\nQuyền: GV phụ trách / Admin"
+          }
+        },
+        {
+          "name": "GET /api/courses/:id/students – Sinh viên đã ghi danh: tiến độ",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "students"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Sinh viên đã ghi danh: tiến độ, số bài nộp, điểm trung bình\n\nQuyền: GV phụ trách / Admin"
+          }
+        },
+        {
+          "name": "DELETE /api/courses/:id/students/:studentId – Xóa sinh viên khỏi lớp",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/students/:studentId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "students",
+                ":studentId"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                },
+                {
+                  "key": "studentId",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Xóa sinh viên khỏi lớp\n\nQuyền: GV phụ trách / Admin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ghi danh (Enrollments)",
+      "item": [
+        {
+          "name": "POST /api/courses/:id/enroll – Ghi danh khóa học",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/enroll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "enroll"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Ghi danh khóa học (kiểm tra trạng thái mở, sĩ số, ghi danh trùng)\n\nQuyền: Sinh viên"
+          }
+        },
+        {
+          "name": "DELETE /api/courses/:id/enroll – Hủy ghi danh",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/enroll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "enroll"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Hủy ghi danh\n\nQuyền: Sinh viên"
+          }
+        },
+        {
+          "name": "GET /api/enrollments/me – Khóa học đã ghi danh kèm tiến độ học tập",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/enrollments/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "enrollments",
+                "me"
+              ],
+              "variable": []
+            },
+            "description": "Khóa học đã ghi danh kèm tiến độ học tập\n\nQuyền: Sinh viên"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bài học / tài liệu (Lessons)",
+      "item": [
+        {
+          "name": "GET /api/courses/:id/lessons – Danh sách tài liệu của khóa học",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "lessons"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Danh sách tài liệu của khóa học (SV: kèm trạng thái đã học)\n\nQuyền: GV phụ trách, Admin, SV đã ghi danh"
+          }
+        },
+        {
+          "name": "POST /api/courses/:id/lessons – Thêm tài liệu: type = pdf",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "lessons"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Thêm tài liệu: type = pdf (trường file) | video (videoUrl) | reading (content)\n\nQuyền: GV phụ trách",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bài 1\",\n  \"type\": \"video\",\n  \"videoUrl\": \"https://www.youtube.com/watch?v=98BzS5Oz5E4\",\n  \"duration\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /api/courses/:id/lessons/reorder – Sắp xếp lại thứ tự tài liệu",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/lessons/reorder",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "lessons",
+                "reorder"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Sắp xếp lại thứ tự tài liệu\n\nQuyền: GV phụ trách",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lessonIds\": [\n    \"<lessonId1>\",\n    \"<lessonId2>\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/lessons/:id – Nội dung bài học",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Nội dung bài học (ghi nhận bài học gần nhất của SV)\n\nQuyền: GV phụ trách, Admin, SV đã ghi danh"
+          }
+        },
+        {
+          "name": "PUT /api/lessons/:id – Sửa tài liệu",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Sửa tài liệu (multipart/form-data)\n\nQuyền: GV phụ trách / Admin",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Bài 1 (cập nhật)",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/lessons/:id – Xóa tài liệu",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Xóa tài liệu, tính lại tiến độ sinh viên\n\nQuyền: GV phụ trách / Admin"
+          }
+        },
+        {
+          "name": "GET /api/lessons/:id/download – Tải tệp PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/:id/download",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                ":id",
+                "download"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Tải tệp PDF (?inline=true để xem trực tiếp)\n\nQuyền: GV phụ trách, Admin, SV đã ghi danh"
+          }
+        },
+        {
+          "name": "POST /api/lessons/:id/complete – Đánh dấu đã học xong",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/:id/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                ":id",
+                "complete"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Đánh dấu đã học xong, trả về tiến độ mới\n\nQuyền: Sinh viên"
+          }
+        },
+        {
+          "name": "DELETE /api/lessons/:id/complete – Bỏ đánh dấu đã học",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/:id/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                ":id",
+                "complete"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Bỏ đánh dấu đã học\n\nQuyền: Sinh viên"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bài tập (Assignments)",
+      "item": [
+        {
+          "name": "GET /api/courses/:id/assignments – Bài tập của khóa",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "assignments"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Bài tập của khóa (SV: kèm bài nộp của mình; GV: kèm thống kê nộp/chấm)\n\nQuyền: GV phụ trách, Admin, SV đã ghi danh"
+          }
+        },
+        {
+          "name": "POST /api/courses/:id/assignments – Tạo bài tập",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/:id/assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                ":id",
+                "assignments"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Tạo bài tập (multipart/form-data, tệp đề bài: attachment)\n\nQuyền: GV phụ trách",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Bài tập 1",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Yêu cầu...",
+                  "type": "text"
+                },
+                {
+                  "key": "dueDate",
+                  "value": "2026-12-07T16:59:00.000Z",
+                  "type": "text"
+                },
+                {
+                  "key": "maxScore",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "submissionType",
+                  "value": "both",
+                  "type": "text"
+                },
+                {
+                  "key": "allowLate",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/assignments/upcoming – Bài tập chưa nộp của các khóa đã ghi danh",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/upcoming",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                "upcoming"
+              ],
+              "variable": []
+            },
+            "description": "Bài tập chưa nộp của các khóa đã ghi danh, theo hạn nộp\n\nQuyền: Sinh viên"
+          }
+        },
+        {
+          "name": "GET /api/assignments/:id – Chi tiết bài tập",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Chi tiết bài tập (SV: kèm bài nộp và điểm)\n\nQuyền: GV phụ trách, Admin, SV đã ghi danh"
+          }
+        },
+        {
+          "name": "PUT /api/assignments/:id – Sửa bài tập",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Sửa bài tập\n\nQuyền: GV phụ trách / Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maxScore\": 10,\n  \"allowLate\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/assignments/:id – Xóa bài tập kèm các bài nộp",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Xóa bài tập kèm các bài nộp\n\nQuyền: GV phụ trách / Admin"
+          }
+        },
+        {
+          "name": "GET /api/assignments/:id/attachment – Tải tệp đề bài",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/:id/attachment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                ":id",
+                "attachment"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Tải tệp đề bài\n\nQuyền: GV phụ trách, Admin, SV đã ghi danh"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bài nộp & điểm (Submissions)",
+      "item": [
+        {
+          "name": "POST /api/assignments/:id/submissions – Nộp hoặc nộp lại bài",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/:id/submissions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                ":id",
+                "submissions"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Nộp hoặc nộp lại bài (multipart: file và/hoặc textAnswer); đánh dấu nộp trễ\n\nQuyền: Sinh viên",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "textAnswer",
+                  "value": "Link GitHub: ...",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/assignments/:id/submissions – Bài nộp của cả lớp",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/:id/submissions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assignments",
+                ":id",
+                "submissions"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Bài nộp của cả lớp, gồm cả sinh viên chưa nộp\n\nQuyền: GV phụ trách / Admin"
+          }
+        },
+        {
+          "name": "PUT /api/submissions/:id/grade – Chấm điểm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/submissions/:id/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "submissions",
+                ":id",
+                "grade"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Chấm điểm (0 – điểm tối đa) và nhận xét\n\nQuyền: GV phụ trách",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 9.5,\n  \"feedback\": \"Bài làm tốt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/submissions/me – Bảng điểm của sinh viên theo từng khóa học",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/submissions/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "submissions",
+                "me"
+              ],
+              "variable": []
+            },
+            "description": "Bảng điểm của sinh viên theo từng khóa học\n\nQuyền: Sinh viên"
+          }
+        },
+        {
+          "name": "GET /api/submissions/pending – Bài nộp đang chờ chấm của giảng viên",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/submissions/pending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "submissions",
+                "pending"
+              ],
+              "variable": []
+            },
+            "description": "Bài nộp đang chờ chấm của giảng viên\n\nQuyền: Giảng viên"
+          }
+        },
+        {
+          "name": "GET /api/submissions/:id/download – Tải tệp bài nộp",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/submissions/:id/download",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "submissions",
+                ":id",
+                "download"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Tải tệp bài nộp\n\nQuyền: SV chủ bài, GV phụ trách, Admin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quản trị (Admin)",
+      "item": [
+        {
+          "name": "GET /api/admin/stats – Thống kê toàn hệ thống",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "stats"
+              ],
+              "variable": []
+            },
+            "description": "Thống kê toàn hệ thống\n\nQuyền: Admin"
+          }
+        },
+        {
+          "name": "GET /api/admin/users – Danh sách người dùng",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ],
+              "variable": []
+            },
+            "description": "Danh sách người dùng; lọc ?q=&role=&status=active|locked&page=\n\nQuyền: Admin"
+          }
+        },
+        {
+          "name": "PATCH /api/admin/users/:id/lock – Khóa tài khoản",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/:id/lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                ":id",
+                "lock"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Khóa tài khoản (kèm lý do)\n\nQuyền: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Vi phạm nội quy lớp học\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/admin/users/:id/unlock – Mở khóa tài khoản",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/:id/unlock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                ":id",
+                "unlock"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Mở khóa tài khoản\n\nQuyền: Admin"
+          }
+        },
+        {
+          "name": "GET /api/admin/courses – Mọi khóa học",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "courses"
+              ],
+              "variable": []
+            },
+            "description": "Mọi khóa học (mọi trạng thái); lọc ?status=&category=&q=\n\nQuyền: Admin"
+          }
+        },
+        {
+          "name": "PATCH /api/admin/courses/:id/status – Đổi trạng thái khóa học: draft | open | closed",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/courses/:id/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "courses",
+                ":id",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Đổi trạng thái khóa học: draft | open | closed\n\nQuyền: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
